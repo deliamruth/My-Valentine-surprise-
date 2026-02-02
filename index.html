@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine? 💖</title>
+
+<style>
+body {
+    background: linear-gradient(135deg, #ffd1dc, #fce4ec);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    overflow: hidden;
+}
+
+/* Floating hearts */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 24px;
+    animation: floatUp 6s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-110vh); opacity: 0; }
+}
+
+.container {
+    text-align: center;
+    background: white;
+    padding: 40px;
+    border-radius: 30px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    z-index: 2;
+}
+
+h1 {
+    color: #d81b60;
+    font-size: 2.4rem;
+}
+
+.gif-container img {
+    width: 220px;
+    margin-bottom: 20px;
+}
+
+.btn-group {
+    margin-top: 30px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#yesBtn {
+    background-color: #4caf50;
+    color: white;
+    margin-right: 20px;
+}
+
+#noBtn {
+    background-color: #f44336;
+    color: white;
+    position: fixed;
+    transition: all 0.3s ease;
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    top: -10px;
+    animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh) rotate(360deg); }
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/09/audio_5c1e7bb0d3.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <div class="gif-container">
+        <img id="mainGif" src="https://media.giphy.com/media/3ohzdIuqJoo8QdKFEA/giphy.gif">
+    </div>
+
+    <h1 id="question">Will you be my Valentine? 💕</h1>
+
+    <div class="btn-group">
+        <button id="yesBtn" onclick="celebrate()">Yes 💖</button>
+        <button id="noBtn">No 😜</button>
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById('noBtn');
+
+function moveButton() {
+    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+    noBtn.style.left = x + 'px';
+    noBtn.style.top = y + 'px';
+}
+
+noBtn.addEventListener('mouseover', moveButton);
+noBtn.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    moveButton();
+});
+
+/* Floating hearts */
+setInterval(() => {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerText = '💖';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 7000);
+}, 400);
+
+/* Confetti */
+function confettiBoom() {
+    for (let i = 0; i < 80; i++) {
+        const c = document.createElement('div');
+        c.className = 'confetti';
+        c.style.left = Math.random() * 100 + 'vw';
+        c.style.backgroundColor = `hsl(${Math.random()*360},100%,70%)`;
+        c.style.animationDuration = (2 + Math.random() * 2) + 's';
+        document.body.appendChild(c);
+        setTimeout(() => c.remove(), 4000);
+    }
+}
+
+function celebrate() {
+    document.getElementById('question').innerText =
+        "Now you're stuck with me forever 😈♾️";
+    document.getElementById('mainGif').src =
+        "https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif";
+    noBtn.style.display = 'none';
+    confettiBoom();
+}
+</script>
+
+</body>
+</html>
